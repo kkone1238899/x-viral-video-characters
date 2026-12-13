@@ -1164,6 +1164,62 @@
 - **怎么用它搞钱**：换台词即换选题，街访素材可给商家批量做本地化版本
 - **来源**：[@simonecanciello](https://x.com/simonecanciello/status/2128204209787220363) · 2026-12-03 03:06 + 提示词 [自回复](https://x.com/simonecanciello/status/2128205522012868998)（正文经 fxtwitter API 直读核验）
 
+### 方法 165：@hiwise_aigc——8G 本地港风武侠：大头照保光影 + 全身定妆保一致性
+
+- **核心提炼**：①角色环节分工：MOSS-Image SFT 出大头照、保皮肤与光影，Qwen-Image 2.1 出全身定妆和分镜、保跨镜一致性——脸部质感与全身身份拆给两个模型，不指望一张图全包；②视频环节：MiniMax H3 INT8 + pi-Flow 4 步（800x448 / 24fps / Ref2VA），叠 Combat 0.45 / MotionRepair 0.50 / Wushu 0.45 / Spatial 0.30 四个权重，单镜约 110 秒；③硬件实测：RTX 5060 8G + ComfyUI 全本地跑完 25.5 秒成片，峰值显存 7555MB、0 OOM；④废片抢救：女主踢完一脚跑出画面的穿帮不重跑，顺势改剧本成“打不过就跑”的喜剧；⑤后期：RealESRGAN x2 超分到 1600x896，Qwen3-TTS 1.7B 配音、YuE2 4.6B 配 BGM
+- **适用场景**：低显存本地显卡做带固定主角的短片，先定妆再动起来
+- **怎么用它搞钱**：8G 机器就能交付的本地短片服务，成本只剩电费，定妆分工可做成固定工序报价
+- **来源**：[@hiwise_aigc](https://x.com/hiwise_aigc/status/2131932121652469899) · 2026-12-13 10:00（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 166：@liaiyuheping——后期保脸三坑：增强插件同种子 A/B、前端零颗粒、0 算力裁切救废片
+
+- **核心提炼**：①增强插件先同种子 A/B 再上批量：s3_corrector 挂载后渲染 172 秒→210 秒（多花 22% 算力），画面反出青绿荧光斑、局部糊帧、断手出框，古装质感被拉偏——新插件/LoRA/采样器先拿 1 个镜头同种子对比，没赢过原版绝不上批量；②胶片颗粒别写进生成前端：在扩散采样前端写 film grain 会爆 RGB 粗彩噪、啃花人脸皮肤，正确做法是前端零颗粒词、转码严禁 unsharp，只在最终母带出口用 FFmpeg 叠纯亮度单色细颗粒（noise=c0s=3:c0f=t）；③陌生路人硬切不用重跑：后半段切出陌生人时截取前面干净的安全帧平滑铺满时长 + atempo 同步音效，0 算力救活；④侧面口型不贴时切反应镜：保留原对白音轨，画面换成手腕特写 + 对手闭嘴冷眼微推；⑤实在救不了只单镜返修、攒批连跑省冷启动，作者称约三成废片可 0 算力 3 分钟救活
+- **适用场景**：AI 短剧连载后期，脸被插件/颗粒修糊、废片重跑烧算力
+- **怎么用它搞钱**：把 A/B 门禁 + 0 算力救片写进代制 SOP，省下的算力就是毛利，也能单独卖“废片抢救”服务
+- **来源**：[@liaiyuheping](https://x.com/liaiyuheping/status/2131935060601520629) · 2026-12-13 10:11（Article 全文经 fxtwitter API 直读核验）
+
+### 方法 167：@ggboy16888——四 Skill 迷你电影班子：人物素材库先行，9 项向导 + 4 张黄金参考图
+
+- **核心提炼**：①四件套分工：Character Anchor 搭专门的人物素材库（挑演员）、Character Consistency 出角色设定图保前后一致（定造型）、Character Continuity 查镜头间穿帮（盯场记）、Muse Video Prompt 管镜头设计与动作衔接（画分镜）；②Character Anchor v1.1 向导收集 9 项建档：角色名、性别/呈现、年龄、身高、体型、气质、视觉风格、原始参考图、四张已批准的黄金参考图（golden references，此为帖内配图信息，浏览器侧已读）；③目标是把大量素材收敛成稳定的黄金参考图库，再生成一致的图片/视频关键帧，而不是每镜临时喂图；④其中 Character Consistency 对应 nigo-studio/ai-film-skills，已在本库 GitHub 表收录（35★），本条只计四件套组合与建档字段
+- **适用场景**：用 Muse 类 Agent 做多镜 AI 短剧，人物资产需要先建档再生产
+- **怎么用它搞钱**：9 项向导 + 黄金参考图就是一份可交付的“角色建档包”，按角色收费、后续每集复用
+- **来源**：[@ggboy16888](https://x.com/ggboy16888/status/2131973638752534836) · 2026-12-13 12:45（正文与时间戳经 fxtwitter API 直读核验；帖内 GitHub 链接在 API 返回中被截断，未逐仓核验 star/license）
+
+### 方法 168：@yang_xin19——不换脸闭环：固定资产表 + Gemini 分项质检（24 次抓 21 次）
+
+- **核心提炼**：①前端立规矩：先建固定资产表，把主角服装、发型、主场景色温、固定镜头提示词写进本地文档或 Skill，不靠每镜在聊天框临时描述（上一镜“黑夹克青年”、下一镜忘写领口，模型就自由发挥）；②质检先听写再对台词：先让多模态模型独立听写视频实际语音，再与原剧本比对——先喂剧本它会脑补台词、放过口型/配音错误；③查穿帮必须分项单独问：把十几项打包成一段大提示词，24 次只抓到 7 次；逐项单独提问，24 次抓到 21 次（作者转述 @wy_ones 实测）；④调用大模型前先用 ffprobe 扫音轨与封装：无音轨片段直接送检，模型会看口型编出台词；⑤落地两段式：脚本预检（分辨率/帧率/音轨）+ 单项提问（台词对照、换脸/手部畸变、字幕遮挡分别独立送检），人工只复核标红片段
+- **适用场景**：批量 AI 短剧/海外投放素材，单条看还行、拼起来换脸跳景
+- **怎么用它搞钱**：自动质检把人工盯帧变成只看标红片段，批量代制的人力成本直接降一截
+- **来源**：[@yang_xin19](https://x.com/yang_xin19/status/2131980030276243469) · 2026-12-13 13:10（Article 全文经 fxtwitter API 直读核验；文中前端部分引用早档已收 @YangOnchain 资产先行，本条新增价值在后端质检三招）
+
+### 方法 169：@half_of_snow——Muse 生视频八 Skill 分组：原生管一致性、代码渲染省额度、剪辑管后期
+
+- **核心提炼**：①原生生视频组管一致性：muse-ai-universal-video-director 把一个点子拆剧本分镜、分段生成、尾帧接下一段拼长片；muse-video-prompt-skill 六段式时间轴提示词、每条自动抽帧复盘看脸飘没飘；Muse-animated-short-film 从角色设定到逐镜配音一条龙；②纯代码渲染组不花视频额度：muse-animated-shorts 用 Remotion + Three.js 本地渲染包配音字幕音效，muse-video-skills 有 7 个现成命令含真人口播换 3D 形象，remotion 官方 skill 一行命令装；③自动剪辑组管后期：motion-muse 12 种卡点转场 + 去 AI 廉价感质检表，Concat 开源剪映约 50 个 FFmpeg 工具；④去重注明：muse-video-prompt-skill 已在提示词优化库、Muse-animated-short-film 已在流水线库收录，本条只计三组分工的选型框架，其余仓库未逐个核验 star/license
+- **适用场景**：长视频人脸漂移、音画不同步时，先按问题类型选 skill 而不是乱装
+- **怎么用它搞钱**：三组分工就是一套可售的 Agent 视频工作台配置，帮客户装配调试收费
+- **来源**：[@half_of_snow](https://x.com/half_of_snow/status/2131990338659053584) · 2026-12-13 13:51（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 170：@Ethan__Fang——尾帧接力防换人：交接只用静态帧 + 5 秒小样先锁脸
+
+- **核心提炼**：①翻车点定位：尾帧接力最容易翻在第二段开头，上一段尾帧带运动模糊，下一段人脸直接换人；②交接规则：只用静态帧当尾帧，不用运动中的帧交接；③批量前先跑小样：3 段 10 秒拼 30 秒片子之前，先跑一条 5 秒小样把脸锁死，脸稳了再批量跑；④作者自报效果：返工能少一半；⑤附带经验：Remotion 本地渲染省视频额度
+- **适用场景**：多段拼接的长视频/短剧，段与段之间人物漂移
+- **怎么用它搞钱**：5 秒小样先行把返工砍半，批量接单时额度与工时都可控
+- **来源**：[@Ethan__Fang](https://x.com/Ethan__Fang/status/2131991102614086096) · 2026-12-13 13:54（评论区实战补充，正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 171：@chanshuyixia——GPT 生图 12 节提示词：身份一致性排第一，优先级清单收尾
+
+- **核心提炼**：①首节就是人物与身份一致性：以用户提供的人物参考图为身份依据，逐项保留脸型与下颌轮廓、眼型眼距眉眼关系、鼻形唇形五官比例、发型发色与辨识度配饰，不随意改变年龄与面部结构；无参考图时按设定自然生成、不套固定模板脸；②人体比例与透视：真实骨骼肌肉关系与自然重心，人像摄影透视避免广角畸变，不为突出局部破坏整体比例；③表情要有情绪来源：害羞/开心/意外/好奇/放松各给眼神与面部肌肉写法，避免空洞凝视与僵硬微笑；④皮肤真实感：保留与光线、曲面、拍摄距离匹配的毛孔绒毛与肤色差异，拒绝塑料皮肤与过度磨皮，毛孔不能做成均匀噪点；⑤收尾给优先级排序：身份一致性 > 人体比例 > 皮肤真实感 > 自然光 > 表情 > 服装头发 > 构图，冲突时按此取舍
+- **适用场景**：GPT 类生图做人物定妆/换装图，同一张脸要保住且不能有 AI 塑料感
+- **怎么用它搞钱**：12 节结构可改成客户专属定妆提示词模板，卖模板或打包进出图服务
+- **来源**：[@chanshuyixia](https://x.com/chanshuyixia/status/2131991303105683598) · 2026-12-13 13:55（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 172：@Korgamiai——参考图分级：首帧为最高人物参考，character sheet 为次级
+
+- **核心提炼**：①提示词开头先声明参考等级：首帧图 = 第一帧兼最高优先级人物参考（SUPERIOR CHARACTER REFERENCE），character sheet = 次级人物参考（SECONDARY CHARACTER REFERENCE），冲突时以首帧为准；②脸部锚点写死：面部忠于源帧，服装要有可信重量感（宽松垂褶、关节压缩、接缝张力），发型布料细节全程一致；③一致性清单并列声明：风格、光线、服装、色彩跨帧不变，并忠于 turnaround 设定表与开场帧人物设计；④人物描述独立成段：肤色、眼睛、发型、标志性配饰、服装逐件写清，与运镜动作描述分开；⑤作者注明评论区配图是备选图而非实际所用，实际首帧要回看视频第一帧——引用他人案例时先分清哪张是真参考
+- **适用场景**：动画风/风格化人物视频，首帧与设定表同时喂给模型时防打架
+- **怎么用它搞钱**：参考分级模板可复用到任何角色的风格化短片，客户给一张首帧就能开工
+- **来源**：[@Korgamiai](https://x.com/Korgamiai/status/2132006281581895912) · 2026-12-13 14:54（正文与时间戳经 fxtwitter API 直读核验；浏览器报告所称场景静帧一项在 API 原文未见，不采用）
+
 | 项目 | Star | 一句话（解决什么问题 / 适合谁用） | 怎么用它搞钱 |
 |---|---|---|---|
 | [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 24,299 | AI 创作平台：智能分镜 + 短剧，角色一致性 | 动漫解说 / 漫剧账号 |
@@ -1207,6 +1263,8 @@
 发现好的人物构建 prompt / skill，欢迎提 Issue 或 PR（格式见 CONTRIBUTING.md）。
 
 ## 更新日志
+
+- 2026-12-13：午档搜集（优先队列第 11 天，第五轮）——X 新增 8 条人物构建方法提炼入库：@hiwise_aigc 8G 本地大头照保光影 + 全身定妆分工（25.5 秒峰值 7555MB）/ @liaiyuheping 后期保脸三坑：增强插件同种子 A/B 多花 22% 算力、前端零颗粒、0 算力裁切救废片（Article 全文已读）/ @ggboy16888 四 Skill 迷你电影班子 + Character Anchor 9 项向导 4 张黄金参考图 / @yang_xin19 固定资产表 + Gemini 分项质检 24 次抓 21 次（Article 全文已读）/ @half_of_snow Muse 生视频八 Skill 三组分工 / @Ethan__Fang 尾帧接力只用静态帧 + 5 秒小样先锁脸 / @chanshuyixia GPT 生图 12 节提示词身份一致性排第一 / @Korgamiai 首帧最高参考、character sheet 次级参考分级；8 帖正文与时间戳均经 fxtwitter API 逐条直读核验（12-13 10:00／10:11／12:45／13:10／13:51／13:54／13:55／14:54 北京；liaiyuheping/yang_xin19 两篇 Article 全文已读；ggboy16888 的 9 项向导为帖内配图信息、浏览器侧已读，帖内 GitHub 链接 API 返回截断未逐仓核验）；浏览器报告偏差已按原文纠正（@Korgamiai 场景静帧一项原文未见不采用、@lwssfxhj 所称 8 步原文只列 4 步、@half_of_snow 清单原文完整 8 项非截断、@hiwise_aigc 后段原文完整）；去重/剔除：@lwssfxhj 推 Muse-animated-short-film 已在流水线库收录且帖内无新增方法不重复计、@caryshliu Astra 代码路径一致性为单句观点记信号不收、@liuxiaoxp 干货不足、@iamzvai 晒片未展开方法、@ggboy16888 Seedance 导演帖与旧帖重复；14 组关键词×Latest，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：各关键词组主要翻首屏外 1–2 页，评论区与引用链可能仍有漏网，覆盖至约 12-13 14:54，之后新帖不在本次范围；指针未推进（21:00 档负责）；本轮第 11 天，非汇报日（第 11+12 天两日汇报待第 12 天晚档形成）
 
 - 2026-12-13：早档搜集（优先队列第 11 天，第五轮）——X 新增 21 条人物构建方法提炼入库：@Superxppxpp H3 多人编号站位主色防串脸 / @mismakers NotebookLM 上一集整页回喂固定角色 / @iskunzhenbai muse-ugc-skills 定妆母图 7 步（仓 Frio99/muse-ugc-skills 74★ MIT）/ @Andy4aicreate 单画幅分镜板（角色稿 + 8 格故事板）/ @EndrewBiz 0.50 美元 wan 3.0 换人三步 / @amynys 连续性四修：别提不想要的东西（Article 全文已读）/ @lesbellachlec8 Muse 锁脸提示词结构 / @Kukuyzl 定妆照只改皮肤和光 / @fanju_ai 二采锁脸工作流 + POV 怼脸验证（两帖合并一条）/ @daodao166888 2D 动画提示词生成器七要求 / @SUOHA_AI 一条推文 Agent 全自动复刻 / @YangOnchain 资产先行 + 四把锁（Article 全文已读，仓 jay-yangPY/seedance-production-pack 9★ LICENSE 未识别）/ @nxtxan Seedance 2.5 Elements + 设定图裁头锁脸（Article 人物章节核对，管线角度已在流水线库）/ @laobaishare 自拍三格设定图 + 参考映射 / @EricBlock2100 1 张图拆 4 层情绪字典（Article 全文已读，管线角度已在流水线库）/ @zi_xun38721 特摄打戏单面墙调度（Article 全文已读）/ @Xanderwow_A 11 人集结深度视频逐人替换 / @fanju_ai 高速摩托两图分工五官逐项锁 / @BlockyTasy 红旗袍白模 5 段直驱 + 46 帧转身质检（Article 全文已读）/ @ModengSir 8 人数字人群像三图联参（Article 全文已读，含 Renoise 推广链接）/ @simonecanciello 1.59 美元双 character sheet 街访模板；GitHub 新增 4 个：omnichar/ComfyUI-Omnichar 146★ GPL-3.0（.char 角色资产跨 FLUX.2/Krea 2/H3）/ PixCtrol/WorldCast 71★ Apache-2.0（大角度运镜保身份，需 ≥48GB GPU）/ agbelemi/google-flow-scripting-skill 22★ MIT（Flow/Veo 连续性 skill）/ svenkatreddy/universal-video-skills 23★ MIT（厂商中立 character-consistency）；老条目 star 刷新（Toonflow 23,221→24,299、story-shot-agent 249→258、Persona-Director 27→28、ai-film-skills 30→35、StoryDiffusion 6,503→6,513、ai-pose-gallery-zh 9,777→10,489、openjutsu 2729→2890，World_weaver 34 不变）并修复 ai-film-skills 与 StoryDiffusion 合并的表格行；22 帖正文与时间戳均经 fxtwitter API 逐条直读核验（12-03 03:06、12-09 21:30、12-10 13:55、12-11 23:30、12-12 08:23／13:57／14:19／16:00／18:05／18:27／18:48／23:10／23:30／23:48、12-13 00:22／01:25／03:00／05:23／05:54／07:02／07:10／09:00 北京；amynys/YangOnchain/EricBlock2100/zi_xun38721/BlockyTasy/ModengSir 六篇 Article 全文已读，nxtxan 1.5 万字 Article 人物章节核对）；浏览器报告多处偏差已按 API 原文纠正（@mismakers 自拍/截图/表情说法原文未见、@amynys 负向约束说法与原文相反、@EricBlock2100 4 层应为眉目口颊、@fanju_ai POV 帖时间 12-12 19:00→12-13 09:00、@Superxppxpp 自回复未核验不采用、@laobaishare 第二步未单独核验）；GitHub 文档关键词 character consistency video 0 结果、ai character builder 全 ≤1★，补充关键词命中；不收/记信号：qinghew/CharacterFactory 222★（SD2.1 旧栈）、JohnKeating1997/spark-video 35★ 无 LICENSE 记流水线信号、mrbizarro/Phosphene 628★ 记流水线信号、vargHQ/skills 已在 curated 合集、Dapeng960208 无 LICENSE 与 Sri01729 超一年未推送继续暂缓、fofr/StoryMaker/TheChosenOne/CharaConsist/cyberharem 均一年以上未推送按长期价值过滤；17 组关键词×Latest + 日期限定抽查，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：11-30 21:24 至 12-08 仅日期限定组合词抽查 + 引用链回溯，英文组与 LoRA/换装组以首屏为主，作者时间线未系统抽查，覆盖至约 12-13 09:10，之后新帖不在本次范围；指针未推进（21:00 档负责）；本轮第 11 天，非汇报日（第 11+12 天两日汇报待第 12 天晚档形成）
 - 2026-11-30：晚档搜集（优先队列第 11 天，第四轮）——X 新增 26 条人物构建方法提炼入库：@blamakeyourlife + @zwasd5123jason 首帧状态定动作起点 + --ident 8 秒相似度衰减（合并一条）/ @XinWEN2001 Gemini 4 Neon + MAGI-2 双锚定妆照 + 四步量产法（Article 全文已读）/ @PixelAigc H3 玄武门三人对话提示词 / @deedee_kongai 两套定妆锁同一张脸 / @Summer_ikiki Muse 小鹿锁脸实验：锁脸不够还要锁性格（Article 全文已读）/ @HarriesSteele 角色设定卡锁定提示词：车库舞 12 秒三段式 / @OzairAkhtar5 Oggy 角色设定表三步 / @Tesla_Lure H3 远景毁脸实测与解法（主帖 + 照做清单）/ @joeghasbun 三格角色设定表法：正面不放脸 / @ke_yi85889 先生成参考图法 + omni vs muse 对比 / @gb9886 评论区一步只锁一样东西 / @lln185745 三维预演打法 / @caravfxaigc MAGI-2 vs Seedance 2.5 五案例实测（Article 全文已读）/ @forever7943 H3 短剧工作流 / @the15frame 像素动画帧间一致性公式 / @superfang119 H3 物理边界实测 56 组/379 条 + 防废片 4 行口诀（Article 后半部分 API 未返回全文）/ @superfang119 H3 武侠五大铁律 12 组同题盲测（Article 全文已读）/ @bbkirstry 复古水彩动画风格前缀词 + 24 帧关键画面（Article 全文已读）/ @fffli0208 强锁脸 + 强锁图 / @ichardrv 首帧套娃论 + 换装提示词 / @cashinmyhouse 三图锚定法 / @LastKeycap 周报验收二法（Article 全文已读）/ @Axylusion 周报 TechHalla 15 镜餐厅管线（Article 全文已读）/ @woncherry886 成本账：精品单条 40 元涨到 500–1000 元 / @Achenwhak 动态表情包量产管线（Article 全文已读）/ @andyfeng2016 14 姿势图法；GitHub 新增 1 个：anhao/ai-pose-gallery-zh 9,777★（LICENSE 未识别，GitHub API 核验；中文版 AI 姿势参考图库 1439 组 / 2878 张）；增补：方法 32 OpenJutsu star 2414→2729 并补 @Chenfacai0 第二来源（仓库名以 API 原文 D3voz/openjutsu 为准），方法 94 绘本补 ①④ 号提示词（API 已核验）；帖子正文与时间戳均经 fxtwitter API 逐条直读核验（11-28 10:15／12:17、11-30 00:51／02:58／11:50／15:59／16:02／16:08／16:38／16:58／17:04／17:09／17:30／18:24／19:08／19:11／19:12／19:13／19:13／19:30／19:33／19:40／19:56／20:00／20:06／20:08／20:08／20:28／20:32／20:36／20:40／21:02 北京；@gb9886 评论区方法与 @PixelAigc 父帖实测数据、@deedee_kongai 方法来源为浏览器侧读取，未逐条 API 核验已注明；视频类帖子口播未转录已注明）；浏览器报告多处偏差已按 API 原文纠正（@blamakeyourlife 末句提问、@deedee_kongai 两句复述、@Chenfacai0 仓库名、@PixelAigc 对白与角色描述、@ichardrv 20:40 回复全文、@Tesla_Lure 后续回复、@superfang119 口诀第 4 行、@lln185745 与 @facaishijia 正文截断说法；@XinWEN2001 三套话术模板仅列标题、第五节后跳结尾；@superfang119 H3 物理边界 Article 后半部分 API 未返回）；去重：@Chenfacai0 Openjutsu 与库内方法 32 同仓重合并入已有条目不重复计；@RachidSettas 19:08 四 Skill 帖中 HyperFrames 与 seedance-2.0 已在流水线库，Remotion 与 video-use 属流水线/剪辑类目记跨库信号（remotion-dev/skills 8452★ 暂无 LICENSE、browser-use/video-use 31,752★ MIT，GitHub API 核验），本条只计 @gb9886 评论区方法；@joeghasbun 三格法与库内自拍三格条目区分（新增"正面不放脸"防混淆规则）；剔除：@nanyuan0412 16:27 角色分享图片无文字方法、@XuiBTC Niji Journey 功能级介绍疑似推广无具体步骤、@noncoderr Refpacks 一句话无步骤、@charlieonai OpenMontage 自家项目推广无定妆方法、@swordBluesy 谐音梗模板未展开且与视频角色一致性无直接关系（状态 ID 与 @noncoderr 帖重复无法核验）、@Cupang1997 Lucia 提示词截断且带 CapCut 合作标签、@ella_7737 角色设定表图片无文字方法、@aronhouyu Google Flow 教程链接合集（YouTube 未打开核查）、@the15frame 47 项目索引型 Article、@superfang119 118 篇索引已在流水线库、@duanjuVIP 脸型视频未转录；@facaishijia rea-video 属拉片类目留作第 12 天线索（帖称 8500★，GitHub API 实测 JuneYaooo/rea-video 14,923★ Apache-2.0）；9 组关键词×Latest + 21 位作者时间线抽查，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：关键词组 AI 短剧 角色/LoRA 角色/--cref 角色/Veo 角色一致/Pika 角色/Niji 角色/Wizstar 角色/character lock/FACE LOCK/consistent character/character DNA/same character AI video/AI 换脸 固定未单独成轮、每组关键词只翻首屏至约 3–9 小时前、视频类帖子口播未转录、浏览器任务未展开线索（@EianLu 付费合作 Article、@whizz_xD 僵尸场景帖、@shenghouxuyao 儿童英语启蒙动画 Skill 帖、@mana2mana39otu 47 镜 H3 参数回复、@wuyf7890 H3 Image 工作流教程、@RachidSettas ③ 号绘本提示词）留待第 12 天拉片档或下轮补查，覆盖至约 21:24，之后新帖不在本次范围；指针推进→拉片（优先队列第 12 天，第四轮）；本轮第 11 天，非汇报日（第 11+12 天两日汇报待第 12 天晚档形成）
