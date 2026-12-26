@@ -1290,20 +1290,71 @@
 - **怎么用它搞钱**：梗视频换角是粉丝向定制单的快单品类，关键帧图组流程可按条报价
 - **来源**：[@cyhhuan](https://x.com/cyhhuan/status/2132029015732928788) · 2026-12-13 16:25（主帖正文与时间戳经 fxtwitter API 直读核验；8 步细节在串内回复，浏览器侧已读、未逐条 API 核验）
 
+### 方法 183：@Jackmudr——动漫短剧别每集重生主角：独立角色资产库 + 20 仓按产品选组合
+
+- **核心提炼**：①铁律：不要每做一集就重新生成一次主角；先建独立角色资产库，把脸型、发型、服装、身材比例、表情、声音、骨骼全部固定，后面每集只改剧情、动作、场景、镜头；②20 个开源项目按五段分工：角色一致性（See-through 原画拆层补遮挡、AniDoc 参考图给线稿上色、Inochi2D 绑定、Mesh Avatar Studio 静态图动态化、three-vrm 浏览器 3D 角色）、表情动作（MediaPipe 普通摄像头动捕、LivePortrait 驱动肖像、MuseTalk 音频对口型）、配音配乐（CosyVoice/GPT-SoVITS 建固定角色声音库）、分镜动态（AniSora/FramePack/Wan2.2）、成片（Remotion/HyperFrames/Video2X）；③不要全装，按产品选组合：AI 动漫短剧=See-through+AniSora+CosyVoice+Remotion，虚拟主播=Inochi2D+Open-LLM-VTuber+CosyVoice；④给 Claude Code 的搭建提示词七条：按电脑配置/显存/预算选工具、建资产库、拆成可重复调用的 Skill、跨集复用、自动化质检（一致性/口型/动作/衔接）、先做 30 秒双角色对白样片验证、再批量；付费 API/声音授权/版权限制必须提前告知（20 仓未逐仓核验星数与许可，引用前自行核对）
+- **适用场景**：AI 动漫短剧/虚拟主播连载，女主角下一集就变样
+- **怎么用它搞钱**：角色资产库是连载账号的护城河，先卖 30 秒样片验证再签整季代制
+- **来源**：[@Jackmudr](https://x.com/Jackmudr/status/2135560716962959689) · 2026-12-23 10:18（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 184：@AIGCxxx——Kling 只有首尾帧时保一致：五格黑板资产拼图当首帧
+
+- **核心提炼**：①问题：Kling 4.5 只有首尾帧可用时，人物、场景、道具三者一致性没地方锚；解法是先在 Midjourney 用模板做一张五格黑板拼图，把资产表直接焊进首帧；②版式写死：纯黑底板、五格独立矩形、格间纯黑粗实线隔断、无文字数字水印；上排占高 25%，四格等宽——主角一全身正侧背三视图（深灰素底）、主角二三视图（浅灰素底，两人底色不同防串人）、核心道具设定图、主场景广角空镜；下排占高 75%，一张宽银幕主画面剧照；③全局质感统一段：五格同一 3D 渲染管线、同一材质/皮肤/发丝/身材比例，严禁上下画风割裂；三视图严格仅三个等高姿势、中性影棚柔光；④模板给了 3D 渲染版与 2D 平面版两套说法，末尾留「本图主题与画风：」接自己的剧情与风格描述
+- **适用场景**：双主角+关键道具的短片，视频模型只吃首尾帧
+- **怎么用它搞钱**：五格资产首帧可做成双人短剧的交付模板，换主题词就能复用到下一单
+- **来源**：[@AIGCxxx](https://x.com/AIGCxxx/status/2136458691289247823) · 2026-12-25 21:47（正文与时间戳经 fxtwitter API 直读核验；模板原文在帖内）
+
+### 方法 185：@EricBlock2100——一张定妆照锁三张参考表实测：发型>脸>身体，身体表最先崩
+
+- **核心提炼**：①玩法：用一张真人定妆照生成三张参考表——脸 8 向（正/左右 45/左右 90/俯/仰/回眸）、身体 8 向（正/左右 45/左右 90/背/行走/坐姿）、发型 8 种（基准盘发+高低马尾/披肩长直/大波浪/半扎/丸子头/波波头），把一致性从「写更长提示词」变成可逐格检查的表；②实测结果（作者真跑，165-170cm、约 7.5 头身、匀称丰满不要纤细）：24 格脸没换人 24/24 过 80% 验收线，但脸被悄悄美化变瘦、脸颊丰满度弱一档，写了禁止美化也拦不住；身体表最先崩——8 格只有行走格是完整全身，其余 7 格裁掉小腿和高跟鞋，身材还明显纤细化；45° 角被推大（4 格里 2 格塌向 90° 侧面）；发型表最稳 8/8，只换一个变量时一致率最高；③生成前逐格检查清单：FACE 逐格核角度、45° 被推大单独补图、和定妆照比丰满度防美化；BODY 先查小腿和鞋在不在、再查纤细化；HAIR 第 1 格基准、其余只换发型、脸漂重抽那格；判定：可认同一人≥80% 才进视频生成，身体裁腿格默认不可用；④结论：参考表锁「这是谁」和发型，锁不住身材比例、完整全身和转面角度，这三样要单独补图+场记检查；边界：只实测到三表本身，未用三表生成视频验证（灵感来自 @zuohao144，作者未抄其提示词）
+- **适用场景**：真人风角色建档，想用参考表替代长提示词锁人
+- **怎么用它搞钱**：三表+逐格验收可做成角色建档交付规范，身体表单独补全身图别省这一步
+- **来源**：[@EricBlock2100](https://x.com/EricBlock2100/status/2136481387389583651) · 2026-12-25 23:17（Article 全文经 fxtwitter API 直读核验）
+
+### 方法 186：@TanyaLopezmila——参考图锁脸夜街直闪五物理开关：材质反光分层+背景暗 2-3 档
+
+- **核心提炼**：①一张图塞 4 种反光率不同的材质：黑色麂皮几乎全吸光、超薄白色竖条罗纹针织闪光下微透光、水洗黑牛仔哑光大理石亮纹、银链拉链皮带扣只给极小硬反光——四种材质同一次闪光给出不同物理反馈，衣服立刻有重量，别只写 white top, black jacket, jeans；②锁死近轴直闪的距离衰减：环境压极暗，只让相机正前方略低处微弱直闪打亮脸/锁骨/上衣，背景卷帘门和摩托自动掉暗 2-3 档只留边缘金属反光；写 bright street lights 或霓虹一亮就平；③薄面料透光+皮肤微质感代替磨皮锐化：写细密竖纹透出冷白皮与柔和阴影、锁骨鼻尖轻微水光、保留毛孔，不写 8k/flawless skin；④20mm 广角+腰部平视略仰+重心压单腿的 S 形站姿拉抓拍张力，裁大腿中部；⑤主动加 2000 年代 CCD 硬件缺陷：动态范围有限、轻微柔焦、低光粗颗粒、压深黑位，同时锁 cool fair skin 防暗光直闪把肤色拍黄（完整英文提示词作者放在评论区/所引 Article，本文只提炼主帖五开关）
+- **适用场景**：固定人设的夜街/直闪风格人像，锁脸后仍像抠图贴黑底
+- **怎么用它搞钱**：五开关可做成夜街人设号的出图规范，同一张脸批量出不同夜景
+- **来源**：[@TanyaLopezmila](https://x.com/TanyaLopezmila/status/2136485059326619913) · 2026-12-25 23:31（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 187：@simonecanciello——AI 口播网红五步：反推提示词→新角色→六视图设定表→逐帧拆解提示词
+
+- **核心提炼**：①找参考图后让模型反推复刻提示词：要求逐细节描述环境与人物、最终提示词 20,000 字符以内；②用图像模型生成一个新角色（不要直接用真人照片当人设）；③做六视图 character sheet：全身正/侧/背+特写正/侧/背，严格保留脸/发型/身体/服装全部细节，干净灰底、一致自然光；④拿参考视频让大模型逐帧拆解生成可直接用的提示词，结构写死九段：输出与参考（画幅/时长/身份一致性）、场景背景、表演表情图（手势/姿态/眼动/微表情）、带时间戳的动作台词运镜表、镜头规则、光线真实感、台词逐字照脚本+新声音（绝不克隆原声）、音频混音、负向（无 AI 瑕疵/身份漂移/多余文字）；保留原片节奏构图与不完美，只换脚本与口型；⑤设定表+生成提示词一起喂视频模型（作者称单条成本约 $0.30、真人约 $2k，均为作者自述未核实）
+- **适用场景**：AI 口播/带货网红号，要同一张脸批量出不同脚本
+- **怎么用它搞钱**：六视图设定表+九段拆解提示词是口播号的量产骨架，按条接单时成本可控
+- **来源**：[@simonecanciello](https://x.com/simonecanciello/status/2136525564202684815) · 2026-12-26 02:12（正文与时间戳经 fxtwitter API 直读核验）
+
+### 方法 188：@benyuls——先把角色做成 3D 模型再截视角图：用视角锚定替代文字描述
+
+- **核心提炼**：①不把角色一致性交给随机：先把角色做成 3D 模型（作者用 Dreamina Seed3D 3.0）；②旋转模型找每个镜头需要的精确视角——正面、侧面、背面、甚至略低的机位角，逐个截成参考图；③截取前先把模型修到满意版本，参考图基于最终版而不是中途版；④视角图喂视频模型（作者用 Seedance 2.6）引导生成，特别适合有运镜或人物换位置的场景；核心是提前准备视觉参考，而不是靠一张图+文字描述一切（付费推广帖，页面标注 Paid partnership，效果为作者自述）
+- **适用场景**：镜头角度多变、人物走位多的短片，单张定妆照不够锚
+- **怎么用它搞钱**：3D 角色资产一次建模、每集截不同视角图复用，是连载 IP 的长期资产
+- **来源**：[@benyuls](https://x.com/benyuls/status/2136581062528848024) · 2026-12-26 05:53（正文与时间戳经 fxtwitter API 直读核验；付费推广已注明）
+
+### 方法 189：@dreal——Flow/Veo 多镜头最小闭环：先锁角色清单→生成前 lint→尾帧接续
+
+- **核心提炼**：①诊断：多镜头做成随机拼接，卡的不是模型能力，是「一句话抽卡」思路缺了工序分工和生成前质检；②按「分镜规划→镜头与连续性→烧积分前质检→接 Agent 自动执行」选开源 Skill，不要一上来挂七八个，链路太长指令打架；③最省积分的最小闭环四步：先用分镜+连续性 Skill 锁死角色、服装、场景和镜头清单；跑一轮 veo-prompt-lint，把提示词冲突、遗漏和审核踩雷点在烧积分前拦下；通过 CLI 或 Flow 网页按上一镜尾帧接下一镜首帧批量出片段；回本地 FFmpeg/剪映统一配音字幕响度；④帖内五仓：agbelemi/google-flow-scripting-skill（本库已有条目）、raphaelbgr/ai-video-prompting 4★ MIT（10 个细分 Skill，含 multiclip-continuity 盯长相/服装/道具/空间位置、veo-prompt-lint 生成前质检）、uniqaiapp/video-director 5★ MIT（一句话拆带时间轴分镜）、krishamaze/skills 0★、ffroliva/gflow-cli 2,578★ MIT（Flow 的 CLI+MCP，支持项目级固定角色与尾帧接续；星数与许可经 GitHub API 实测）
+- **适用场景**：Google Flow/Veo 做多镜头短片，积分烧在反复抽卡上
+- **怎么用它搞钱**：生成前 lint+尾帧接续把废片拦在烧积分之前，省下的积分就是代制利润
+- **来源**：[@dreal](https://x.com/dreal/status/2136598264061522218) · 2026-12-26 07:01（正文与时间戳经 fxtwitter API 直读核验）
+
 | 项目 | Star | 一句话（解决什么问题 / 适合谁用） | 怎么用它搞钱 |
 |---|---|---|---|
-| [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 24,299 | AI 创作平台：智能分镜 + 短剧，角色一致性 | 动漫解说 / 漫剧账号 |
-| [neopen/story-shot-agent](https://github.com/neopen/story-shot-agent) | 258 | 剧本→分镜智能体：任意格式剧本拆成镜头级提示词（Sora / Veo / Runway / 可灵即用），三视图 + RAG + 三级记忆 + 向量检索保角色 / 场景 / 剧情跨片段一致，pip 安装或 Docker，支持 MCP / REST | 短剧 / 漫剧分镜代制，把“人物不崩的分镜包”当交付物 |
+| [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 25,268 | AI 创作平台：智能分镜 + 短剧，角色一致性 | 动漫解说 / 漫剧账号 |
+| [neopen/story-shot-agent](https://github.com/neopen/story-shot-agent) | 260 | 剧本→分镜智能体：任意格式剧本拆成镜头级提示词（Sora / Veo / Runway / 可灵即用），三视图 + RAG + 三级记忆 + 向量检索保角色 / 场景 / 剧情跨片段一致，pip 安装或 Docker，支持 MCP / REST | 短剧 / 漫剧分镜代制，把“人物不崩的分镜包”当交付物 |
 | [Creepybits/World_weaver](https://github.com/Creepybits/World_weaver) | 34 | 不用 LoRA / IP-Adapter / ControlNet，靠文字 DNA 保一致：Prompt Helper 用 Gemini Vision 把参考图反推成结构化文字描述，Character Vault 存进 ComfyUI 随时调用，主工作流把 DNA 与服装 / 动作 / 世界模块组合出新场景 | 给客户建“文字 DNA 角色库”，一次建库、长期复用收费 |
-| [18yz153/ComfyUI-Persona-Director](https://github.com/18yz153/ComfyUI-Persona-Director) | 28 | ComfyUI 节点：把身份 / 服装 / 动作 / 地点 / 构图 / 风格写成 JSON 状态机，改姿势不丢衣服；LLM 用 function calling 只改变化字段，状态存 JSON 可断点续跑；支持 SDXL / Pony 标签与 FLUX / SD3 自然语言双模式 | 本地 SD 工作流一致性方案，打包进出图服务 |
-| [nigo-studio/ai-film-skills](https://github.com/nigo-studio/ai-film-skills) | 35 | Claude Code 双 skill：video-prompt-director 把短场景指令写成 Seedance 2.5 可提交提示词（参考角色映射 / 分段事件脚本 / 机位音频），character-consistency 把简短人物简介扩成超详细提示词并生成三格角色表（半身 / 全身正面 / 全身背面）全程作身份参考；只写提示词不调生成 API，零配置 | 动作短片提示词代写 / 角色一致性咨询 |
-| [HVision-NKU/StoryDiffusion](https://github.com/HVision-NKU/StoryDiffusion) | 6,513 | NeurIPS 2024 Spotlight：一致自注意力（Consistent Self-Attention）做长序列角色一致图像生成，可热插拔、兼容全部 SD1.5/SDXL 模型，至少 3 条文本提示词（建议 5–6 条），另有运动预测器做长视频 | 绘本/漫剧连续插画的人物一致性技术底座 |
-| [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | 10,489 | 中文版 AI 姿势参考图库：1439 组 / 2878 张图片，同一人物同一服装多姿势图，零依赖静态画廊 | 音乐 MV / 舞蹈视频姿势参考，按姿势接力代制收费 |
+| [18yz153/ComfyUI-Persona-Director](https://github.com/18yz153/ComfyUI-Persona-Director) | 29 | ComfyUI 节点：把身份 / 服装 / 动作 / 地点 / 构图 / 风格写成 JSON 状态机，改姿势不丢衣服；LLM 用 function calling 只改变化字段，状态存 JSON 可断点续跑；支持 SDXL / Pony 标签与 FLUX / SD3 自然语言双模式 | 本地 SD 工作流一致性方案，打包进出图服务 |
+| [nigo-studio/ai-film-skills](https://github.com/nigo-studio/ai-film-skills) | 39 | Claude Code 双 skill：video-prompt-director 把短场景指令写成 Seedance 2.5 可提交提示词（参考角色映射 / 分段事件脚本 / 机位音频），character-consistency 把简短人物简介扩成超详细提示词并生成三格角色表（半身 / 全身正面 / 全身背面）全程作身份参考；只写提示词不调生成 API，零配置 | 动作短片提示词代写 / 角色一致性咨询 |
+| [HVision-NKU/StoryDiffusion](https://github.com/HVision-NKU/StoryDiffusion) | 6,542 | NeurIPS 2024 Spotlight：一致自注意力（Consistent Self-Attention）做长序列角色一致图像生成，可热插拔、兼容全部 SD1.5/SDXL 模型，至少 3 条文本提示词（建议 5–6 条），另有运动预测器做长视频 | 绘本/漫剧连续插画的人物一致性技术底座 |
+| [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh) | 11,165 | 中文版 AI 姿势参考图库：1439 组 / 2878 张图片，同一人物同一服装多姿势图，零依赖静态画廊 | 音乐 MV / 舞蹈视频姿势参考，按姿势接力代制收费 |
 
-| [omnichar/ComfyUI-Omnichar](https://github.com/omnichar/ComfyUI-Omnichar) | 146 | ComfyUI 角色一致性节点（GPL-3.0，2026-12-09 推送）：上手要点——①一个 .char 文件打包参考图 + 锁定描述 + 训练 LoRA + 声音，同一张脸/身体/服装/声音跨镜头复用；②参考图驱动 FLUX.2 Klein 与 MiniMax H3（H3 还吃角色声音），LoRA 适用于 FLUX.2 dev / Krea 2；③Encode Character 按脸/身/服装各三槽位建角色，参考图顺序保留供提示词按编号引用 | 给客户建 .char 角色资产包，一次建档、跨模型长期复用收费 |
+| [omnichar/ComfyUI-Omnichar](https://github.com/omnichar/ComfyUI-Omnichar) | 148 | ComfyUI 角色一致性节点（GPL-3.0，2026-12-09 推送）：上手要点——①一个 .char 文件打包参考图 + 锁定描述 + 训练 LoRA + 声音，同一张脸/身体/服装/声音跨镜头复用；②参考图驱动 FLUX.2 Klein 与 MiniMax H3（H3 还吃角色声音），LoRA 适用于 FLUX.2 dev / Krea 2；③Encode Character 按脸/身/服装各三槽位建角色，参考图顺序保留供提示词按编号引用 | 给客户建 .char 角色资产包，一次建档、跨模型长期复用收费 |
 | [PixCtrol/WorldCast](https://github.com/PixCtrol/WorldCast) | 71 | 大角度运镜保身份的视频生成（Apache-2.0，2026-10-28 推送，arXiv 2610.33135）：上手要点——①输入 1 张参考图 + 目标相机轨迹 + 1–4 张任意视角锚点图，生成跟随运镜且跨视角保身份的视频；②基于 Wan2.1-I2V-14B，训练模块约 2 GB 在 HuggingFace ly56/worldcast；③需 CUDA GPU（480x832 推荐 ≥48 GB），CLACT 数据集与训练代码未放出 | 大环绕产品/人物展示片的技术储备，硬件门槛高适合接高端单 |
-| [agbelemi/google-flow-scripting-skill](https://github.com/agbelemi/google-flow-scripting-skill) | 22 | Google Flow / Veo 3.1 角色一致性 skill（MIT，2026-07-29 推送，非 Google 官方）：上手要点——①canonical @ReferenceHandles 给角色与地点命名，cast/环境/道具/状态四份清单先行；②按模型分配参考图，先出分镜 contact sheet 再生成视频，每段提示词自包含；③机械提示词校验 + 人工连续性审计，含安装器支持 Claude Code/Cursor/Windsurf | Flow/Veo 多场景短剧的连续性工序包，可打包进代制流程 |
-| [svenkatreddy/universal-video-skills](https://github.com/svenkatreddy/universal-video-skills) | 23 | 厂商中立的 9 个 video skills（MIT，2026-12-09 推送）：上手要点——①其中 character-consistency 用 asset registry + reference sheets + verbatim descriptions 防脸漂移；②提示词写一次、按模型适配表翻译到 Muse/Veo/Sora/Kling/Runway/Pika/Luma/Hailuo；③npx skills add 一键装，兼容 Claude Code/Muse/Gemini CLI/Grok/Cursor/Codex | 不绑模型的角色一致性工序，换模型不用重写资产 |
+| [agbelemi/google-flow-scripting-skill](https://github.com/agbelemi/google-flow-scripting-skill) | 41 | Google Flow / Veo 3.1 角色一致性 skill（MIT，2026-07-29 推送，非 Google 官方）：上手要点——①canonical @ReferenceHandles 给角色与地点命名，cast/环境/道具/状态四份清单先行；②按模型分配参考图，先出分镜 contact sheet 再生成视频，每段提示词自包含；③机械提示词校验 + 人工连续性审计，含安装器支持 Claude Code/Cursor/Windsurf | Flow/Veo 多场景短剧的连续性工序包，可打包进代制流程 |
+| [svenkatreddy/universal-video-skills](https://github.com/svenkatreddy/universal-video-skills) | 35 | 厂商中立的 9 个 video skills（MIT，2026-12-09 推送）：上手要点——①其中 character-consistency 用 asset registry + reference sheets + verbatim descriptions 防脸漂移；②提示词写一次、按模型适配表翻译到 Muse/Veo/Sora/Kling/Runway/Pika/Luma/Hailuo；③npx skills add 一键装，兼容 Claude Code/Muse/Gemini CLI/Grok/Cursor/Codex | 不绑模型的角色一致性工序，换模型不用重写资产 |
+
+| [JGRFW/ComfyUI-CharacterCardStudio](https://github.com/JGRFW/ComfyUI-CharacterCardStudio) | 214 | 面向 Qwen-Image 2.1 的 ComfyUI 角色卡插件（MIT，2026-10-22 推送）：上手要点——①一张参考图做身份锚点（或纯提示词文生角色），自动补全正面/侧面/背面/头像/动作/表情/细节，再按卡版精确切片（每格统一 768×768）重排，全身完整不裁头裁脚；②8 套角色卡版（4 格偏立到 14 格全图鉴）+ 1 套场景 360° 环视卡，右侧面自动镜像保证左右分明，panel_order 支持 `1,3,2,4,5-9` 自定义排序；③排版要稳就用「逐格生成与排版」一键节点（每格独立生成再按模板坐标拼回），整卡一次生成仍受模型随机性影响；零额外依赖，文件夹丢进 custom_nodes 重启即用 | 给客户批量出标准角色设定卡（漫剧/短剧班底建档），设定卡本身可单独收费，卡进视频模型前先过这一关 |
 
 ## 收录标准
 
@@ -1333,6 +1384,8 @@
 发现好的人物构建 prompt / skill，欢迎提 Issue 或 PR（格式见 CONTRIBUTING.md）。
 
 ## 更新日志
+
+- 2026-12-26：早档搜集（优先队列第 11 天，第六轮）——X 新增 7 条人物构建方法提炼入库：@Jackmudr 动漫短剧独立角色资产库+20 仓按产品选组合（20 仓未逐仓核验已注明）/ @AIGCxxx Kling 只有首尾帧时五格黑板资产拼图当首帧（双主角三视图+道具+场景+主画面，模板原文在帖内）/ @EricBlock2100 一张定妆照锁三张参考表实测：发型>脸>身体、身体表 7/8 裁腿最先崩、≥80% 验收线（Article 全文已读）/ @TanyaLopezmila 参考图锁脸夜街直闪五物理开关（4 种材质反光分层+背景暗 2-3 档）/ @simonecanciello AI 口播网红五步：反推提示词→新角色→六视图设定表→九段逐帧拆解提示词（$0.30 成本作者自述）/ @benyuls 先把角色做成 3D 模型旋转截视角图再喂视频模型（付费推广帖已注明）/ @dreal Flow/Veo 多镜头最小闭环：锁角色清单→生成前 lint→尾帧接续（帖内五仓星数许可 API 实测，agbelemi 本库已有）；GitHub 新增 1 个：JGRFW/ComfyUI-CharacterCardStudio 214★ MIT（Qwen-Image 2.1 一键角色卡：8 套卡版+自动切片重排+逐格生成排版）；老条目 star 刷新（Toonflow 24,299→25,268、story-shot-agent 258→260、Persona-Director 28→29、ai-film-skills 35→39、StoryDiffusion 6,513→6,542、ai-pose-gallery-zh 10,489→11,165、Omnichar 146→148、google-flow-scripting-skill 22→41、universal-video-skills 23→35，World_weaver 34 与 WorldCast 71 不变）；7 帖正文与时间戳均经 fxtwitter API 逐条直读核验（12-23 10:18、12-25 21:47／23:17／23:31、12-26 02:12／05:53／07:01 北京；EricBlock2100 Article 全文已读）；浏览器报告偏差已按原文纠正（@dreal 实为五仓清单+四步闭环、非 character-consistency/veo-prompt-engineer 两 Skill，@EricBlock2100 三表可靠性与裁腿数据以 Article 原文为准、浏览器所称换装只换服装层原文未见不采用，@AIGCxxx 版式比例与双底色以原文为准，@Jackmudr 实为 20 仓五段分工+资产库提示词、非角色档案文件，@simonecanciello 六视图设定表提示词结构以原文为准）；去重/剔除：@Smartpigai 猫咪短剧 Article 已在流水线库 12-25 晚档收录跨库去重、@Huahuazo 漫剧老李（lixiaoxiao9888-create/manju-laoli-skill 4,188★ MIT）已在流水线库、@TrainCodeMan 三步说法与库内已有方法重复且过薄不收；GitHub 文档关键词 character consistency video 仅 0★ 悬赏仓、ai character builder 全 ≤1★，补充 14 组关键词命中；不收/记信号：vargHQ/skills 132★ 需厂商 key 且已在 curated 合集、Sri01729 与 cyberharem/fofr/StoryMaker/TheChosenOne/CharaConsist 均超一年未推送、qinghew/CharacterFactory 旧栈、bubblesslayyer GPT Image 提示词仓类目漂移、Jellyfish/BigBanana 属流水线、liangdabiao/tvc-ad 属广告类目；多组中英文关键词×Latest+since:2026-12-13，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：12-13 至 12-19 时段只靠日期分段+min_faves 交叉覆盖，低互动帖未穷尽，定妆/三视图、锁脸、短剧/LoRA、character sheet 四组未逐日翻到底，评论区与引用链未系统深挖，覆盖至约 12-26 09:00，之后新帖不在本次范围；指针未推进（21:00 档负责）；本轮第 11 天，非汇报时点（第六轮第 11+12 天两日汇报待第 12 天晚档形成）
 
 - 2026-12-13：晚档搜集（优先队列第 11 天，第五轮）——X 新增 10 条人物构建方法提炼入库：@todddesil 引 @maubaron 无脸号跨 50 集同一班底（四视图设定图+空场景图+五段式提示词+2.5 词/秒，Article 人物章节已读）/ @hubert_adjetey 多人多动物三联板设定图全身板脸部留空 / @shengtang135754 一张产品图 33 秒 UGC 广告母图锁人+产品单独锁+锁定块逐字重复（Article 全文已读）/ @aeo39c 双轨终检+角色资产影响图 / @aeo39c 真人微短剧去假四细节（紧物理框零走位+180° 视线轴）/ @FrontierTickert character reference sheet 提示词六段结构 / @aimikoda 单参考图锁人+强运镜首尾锁结构 / @sexinfochina 同一定妆照只换最后一句机位词批量出头像 / @dduy533230 自然光参考图+60 词微生理提示词去塑料感（Article 全文已读）/ @cyhhuan 关键帧图组逐帧换角+Wan 3 帧级对时；10 帖正文与时间戳均经 fxtwitter API 逐条直读核验（12-13 16:25／16:32／17:17／17:57／19:00／19:36／19:43／20:38／20:40／20:42 北京；shengtang135754/dduy533230 两篇 Article 全文已读，todddesil 所引 maubaron Article 人物章节核对）；浏览器报告偏差已按原文纠正（@todddesil「四段顺序」原文未见以五段式为准、@shengtang135754 分镜结构以原文 6 镜头为准、@aeo39c 两帖漏带影响图与 180° 视线轴/带声全检已补齐；hubert_adjetey/FrontierTickert/sexinfochina/cyhhuan 四条串内细节为浏览器侧已读、未逐条 API 核验已注明）；去重/剔除：@zhaozhaozhao914 等 8 个 Claude 视频库清单与午档 @half_of_snow 同主题重复、@jiewei888 纯工具清单无人物方法、@xiexiansheng520 通用策划非人物构建、@Alexand08296332 观点无结构、@Ecomvikings 晒片无细节、@KarlZhuAi 通用 SOP 且原帖未定位、@ChipBottomLog 单条提示词太薄；16 组关键词×Latest，登录态正常、全程只读无互动、未遇真人验证；未查完如实注明：各组主要翻首屏外 1.5–2.5 页，普通评论未逐条展开可能漏评论区推荐，@elg_artist 换角帖未能打开核实，覆盖至约 12-13 21:00，之后新帖不在本次范围；指针推进→拉片（优先队列第五轮第 12 天）；本轮第 11 天，非汇报日（第 11 天合计：早档 21＋午档 8＋晚档 10＝39 条 X，GitHub 4 个；第 11+12 天两日汇报待第 12 天晚档形成）
 
